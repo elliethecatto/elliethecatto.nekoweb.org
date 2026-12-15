@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warning!!!!</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <h1>Before you enter</h1>
+    <h2>Photosensitivity warning</h2>
+    <p>This website contains flashing lights, rapid color changes, and animated visual effects.</p>
+    <p>Stop viewing immediately if you feel uncomfortable, dizzy, or unwell.</p>
+
+    <p id="compatibility-result">Checking your device...</p>
+
+    <p><label>
+        <input id="warning-acknowledged" type="checkbox">
+        I understand the warning and want to continue.
+    </label></p>
+    <br><br>
+    <a id="continue-link" href="website.html">Continue to website</a>
+
+    <script>
+        const mobile = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const supported = !mobile && window.AudioContext && window.WebAssembly;
+        const result = document.getElementById("compatibility-result");
+        const checkbox = document.getElementById("warning-acknowledged");
+        const link = document.getElementById("continue-link");
+
+        result.textContent = supported
+            ? "Your device appears to be supported."
+            : "This website is designed for desktop PCs and may not work on this device.";
+
+        link.addEventListener("click", (event) => {
+            if (!supported || !checkbox.checked) event.preventDefault();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+body {
+    background-color: rgb(255, 255, 255);
+    color: white;
+    font-family: Verdana;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+
+}
+
+p {
+    color: black;
+}
+
+#app {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 250px;
+    margin: 0;
+    background: transparent;
+}
+
+
+.introduction {
+    background-color: rgba(220, 220, 220, 0.76);
+    border: gainsboro 2px dashed;
+    max-width: fit-content;
+    padding: 20px;
+    margin: 0 auto;
+}
+
+.stroke {
+    -webkit-text-stroke: 1px black;
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>elliethecatto's abode!</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <h1 class="stroke"><strong>Welcome to my Website! :D</strong></h1>
+    <h6>this website does not work with mobile devices.</h6>
+    <div class="introduction">
+    <p>I am noelle, I make <strong>music</strong>, I am also <strong>learning to code</strong> (currently learning <strong>Go</strong>), and I am a furry >:3</p>
+    <p>I also go by the alias <strong>"tact."</strong>, this song is using that alias, since I made it (wowie!!!! OwO)</p>
+    <p>I am currently relearning <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JS</strong> so I can work on making applications written in <strong>Wails</strong> :3</p>
+    </div>
+    <h2 class="stroke"><strong>How did you exactly make the background like this? :O</strong></h2>
+    <div class="introduction">
+        <p><strong>By simply using Webamp's Milkdrop Visualizer!!!</strong></p>
+        <p>With Webamp, you can enable Desktop Mode programmaticaly using <br><code>webamp.store.dispatch({ type: 'SET_MILKDROP_DESKTOP', enabled: true });</code></p>
+        <p>This will automatically enable it <strong>THROUGH</strong> Webamp without needing the user to enable it manually :3</p>
+    </div>
+    <h2 class="stroke"><strong>Ur so kewl!!!! Is there any way I can contact you or like listen more to your songs???? :3</strong></h2>
+    <div class="introduction">
+        <p>Yes actually!!! ^_^</p>
+        <p>You can find me on SoundCloud, Newgrounds and Spotify!!!! :3 (click on the images so you can visit each profiles :D)</p>
+        <a href="https://soundcloud.com/discover"><img src="assets/Soundcloud-Logo-PNG-Picture-452320907.png" alt="SoundCloud" width="50" height="50"></a>
+        <a href="https://prodbytact.newgrounds.com/"><img src="assets/tank_logo_1080-2826532447.jpg" alt="Newgrounds" width="50" height="50"></a>
+        <a href="https://open.spotify.com/artist/6X1KVNlI3ScVedvHtIMmcl"><img src="assets/logo-spotify-icon-4096-2161637751.png" alt="Spotify" width="50" height="50"></a>
+        <p>Contacting me however, I have Discord and Discord only!!!</p>
+        <p><strong>Discord: @elliethecatto</strong></p>
+    </div>
+
+    <div id="app">
+    </div>
+    <script type="module">
+        import Webamp from "https://unpkg.com/webamp@^2/butterchurn";
+
+        try {
+        const webamp = new Webamp({
+            windowLayout: {
+                main: {
+                    position: { top: 0, left: 0 },
+                    shadeMode: false,
+                    closed: false
+                },
+                equalizer: {
+                    position: { top: 0, left: 0 },
+                    shadeMode: false,
+                    closed: true,
+                },
+                milkdrop: {
+                    position: { top: 0, left: 300 },
+                    shadeMode: false,
+                    closed: false
+                },
+            }
+        });
+        await webamp.renderInto(document.getElementById("app"));
+        webamp.store.dispatch({ type: 'SET_MILKDROP_DESKTOP', enabled: true });
+        webamp.setTracksToPlay([
+                {
+                    metaData: {
+                        artist: "tact.",
+                        title: "AERIAL GLEAM",
+                    },
+                    url: "assets/1546520_-AERIAL-GLEAM-----.mp3",
+                    duration: 177,
+                },
+                {
+                    metaData: {
+                        artist: "Ninajirachi & Porter Robinson",
+                        title: "WannaCry (tact. Bootleg)",
+                    },
+                    url: "assets/nina owo 4 (mastered 2).mp3",
+                    duration: 186,
+                },
+                {
+                    metaData: {
+                        artist: "tact.",
+                        title: "INFILTRATE",
+                    },
+                    url: "assets/1530932_INFILTRATE.mp3",
+                    duration: 114,
+                },
+                {
+                    metaData: {
+                        artist: "tact.",
+                        title: "cant u say.",
+                    },
+                    url: "assets/gay6 (the finale mixdown fr).mp3",
+                    duration: 205,
+                },
+                {
+                    metaData: {
+                        artist: "tact. & nycto",
+                        title: "Interlinked Through Time",
+                    },
+                    url: "assets/Meiosis (NOT FINAL PT. II).mp3",
+                    duration: 161,
+                },
+            ])
+        } catch (error) {
+        console.error("Webamp failed:", error);
+    }
+    </script>
+</body>
+</html>
