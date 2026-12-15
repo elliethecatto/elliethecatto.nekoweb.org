@@ -35,3 +35,7 @@ p {
 .stroke {
     -webkit-text-stroke: 1px black;
 }
+
+.warning {
+    color: black;
+}
